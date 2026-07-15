@@ -2,20 +2,21 @@
 # このプログラムは、複数の学生の成績を管理し、合計点と平均点を計算し、
 # 最も成績の良い学生を見つけます。
 def run(students):
-    x = 0
-    y = ""
-    for s in students:
-        total = 0
-        count = 0
-        for g in students[s]:
-            total += g
-            count += 1
-        avg = total / count
-        if total > x:
-            x = total
-            y = s
-        print(f"Student: {s}, Total: {total}, Average: {avg}")
-    return y, x
+    best_score = 0
+    best_student_name = ""
+
+    for st, grades in students.items():
+        total = sum(grades)
+        avg = total / len(grades)
+
+        if total > best_score:
+            best_score = total
+            best_student_name = st
+
+        print(f"Student: {st}, Total: {total}, Average: {avg}")
+
+    return best_student_name, best_score
+
 
 students = {
     "Alice": [85, 90, 78],
